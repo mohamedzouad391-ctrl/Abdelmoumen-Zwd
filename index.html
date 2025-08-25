@@ -1,0 +1,1612 @@
+!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moumen ZwD | عالم التكنولوجيا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --accent-light: #22d3ee;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-accent: linear-gradient(135deg, var(--accent), #0ea5e9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'El Messiri', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark), var(--dark-light));
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Login Screen */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.98);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .login-container h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .login-btn {
+            padding: 16px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.6);
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            margin-top: 15px;
+            display: none;
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .music-player:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .music-player i {
+            font-size: 20px;
+            color: var(--light);
+        }
+
+        /* Header Styles */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background: rgba(15, 23, 42, 0.98);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo span {
+            color: var(--accent);
+            margin-right: 5px;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: color 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            bottom: 0;
+            right: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding: 40px;
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .name-3d {
+            font-size: 3.5rem;
+            display: block;
+            margin: 20px 0;
+            text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent), 0 0 30px var(--accent);
+            color: transparent;
+            background: linear-gradient(45deg, var(--accent-light), var(--light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent), 0 0 30px var(--accent);
+            }
+            to {
+                text-shadow: 0 0 15px var(--accent-light), 0 0 25px var(--accent-light), 0 0 35px var(--accent-light);
+            }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin-right: 15px;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.2), transparent);
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.6);
+        }
+
+        .btn:hover::before {
+            transform: translateY(0);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .back-btn {
+            margin: 30px 0;
+            display: inline-block;
+        }
+
+        /* 4D Scene */
+        .scene-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1200px;
+            height: 500px;
+        }
+
+        .pyramid-container {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate-3d 20s infinite linear;
+        }
+
+        .pyramid {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+
+        .pyramid-face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, rgba(37, 99, 235, 0.8), rgba(139, 92, 246, 0.8));
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.5);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        .pyramid-face:nth-child(1) { transform: rotateY(0deg) translateZ(100px); }
+        .pyramid-face:nth-child(2) { transform: rotateY(90deg) translateZ(100px); }
+        .pyramid-face:nth-child(3) { transform: rotateY(180deg) translateZ(100px); }
+        .pyramid-face:nth-child(4) { transform: rotateY(270deg) translateZ(100px); }
+        .pyramid-base {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, rgba(37, 99, 235, 0.6), rgba(139, 92, 246, 0.6));
+            transform: rotateX(90deg) translateZ(-100px);
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.5);
+        }
+
+        @keyframes rotate-3d {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            animation: float 15s infinite linear;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+            animation-duration: 20s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 50px;
+            height: 50px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+            animation-duration: 15s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 70px;
+            height: 70px;
+            top: 70%;
+            left: 15%;
+            animation-delay: 4s;
+            animation-duration: 18s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 60px;
+            height: 60px;
+            top: 30%;
+            left: 70%;
+            animation-delay: 6s;
+            animation-duration: 22s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        /* Tech Showcase Section */
+        .tech-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .tech-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .tech-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tech-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .tech-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .tech-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .tech-card p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+        }
+
+        /* Programming Section */
+        .programming-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .programming-text {
+            flex: 1;
+        }
+
+        .programming-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .programming-text p {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .programming-image {
+            flex: 1;
+            background: var(--gradient);
+            border-radius: 20px;
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.5);
+        }
+
+        .programming-image::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, transparent, transparent, var(--accent));
+            animation: rotate-border 4s linear infinite;
+        }
+
+        .programming-image-content {
+            position: relative;
+            z-index: 2;
+            background: rgba(15, 23, 42, 0.7);
+            width: 90%;
+            height: 90%;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .programming-image-content i {
+            font-size: 100px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .programming-image-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        /* Future Tech Section */
+        .future-tech {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .future-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .future-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .future-img {
+            height: 220px;
+            background: var(--gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .future-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .future-card:hover .future-img img {
+            transform: scale(1.1);
+        }
+
+        .future-content {
+            padding: 25px;
+        }
+
+        .future-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .future-content p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group-contact {
+            margin-bottom: 25px;
+        }
+
+        .form-group-contact label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .form-group-contact input,
+        .form-group-contact textarea {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group-contact input:focus,
+        .form-group-contact textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .form-group-contact textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .contact-item i {
+            font-size: 28px;
+            color: var(--accent);
+            margin-left: 15px;
+            width: 40px;
+            text-align: center;
+        }
+
+        .contact-details h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: var(--accent);
+        }
+
+        .contact-details p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 60px 0 30px;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 12px;
+            font-size: 24px;
+            transition: all 0.3s;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.6);
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 20px;
+        }
+
+        .creator {
+            margin-top: 20px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* Inner Pages */
+        .inner-page {
+            display: none;
+            padding: 120px 0 50px;
+            min-height: 100vh;
+        }
+
+        .inner-content {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .inner-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--accent);
+        }
+
+        .inner-content p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .gif-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .gif-container img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 120px;
+            }
+
+            .hero-content {
+                padding: 20px;
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .programming-content {
+                flex-direction: column;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+                font-size: 28px;
+                color: var(--light);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .btn {
+                padding: 14px 28px;
+                font-size: 16px;
+            }
+
+            .future-tech {
+                grid-template-columns: 1fr;
+            }
+
+            .inner-content {
+                padding: 20px;
+            }
+
+            .inner-content h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .social-links a {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+                margin: 0 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <div class="login-container">
+            <h2>مرحباً بك</h2>
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" placeholder="أدخل كلمة المرور">
+                </div>
+                <button type="button" class="login-btn" id="login-btn">دخول</button>
+                <div class="error-message" id="error-message">كلمة المرور غير صحيحة</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Music Player -->
+    <div class="music-player" id="music-player">
+        <i class="fas fa-play" id="music-icon"></i>
+    </div>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Header -->
+    <header id="main-header" style="display: none;">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo" onclick="showMainPage()"><span>T</span>ech<span>W</span>orld</a>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showMainPage()">الرئيسية</a></li>
+                    <li><a href="#tech">التكنولوجيا</a></li>
+                    <li><a href="#programming">البرمجة</a></li>
+                    <li><a href="#future">مستقبل التكنولوجيا</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content (Hidden until login) -->
+    <div id="main-content" style="display: none;">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="floating-elements">
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1>استكشف عالم التكنولوجيا الرائع</h1>
+                    <span class="name-3d">Moumen ZwD</span>
+                    <p>اكتشف أحدث الابتكارات التكنولوجية وتعمق في عالم البرمجة المذهل معنا</p>
+                    <div class="hero-buttons">
+                        <a href="#tech" class="btn">استكشف الآن</a>
+                        <a href="#contact" class="btn btn-outline">انضم إلينا</a>
+                    </div>
+                </div>
+            </div>
+            <div class="scene-container">
+                <div class="pyramid-container">
+                    <div class="pyramid">
+                        <div class="pyramid-face"><i class="fas fa-microchip"></i></div>
+                        <div class="pyramid-face"><i class="fas fa-robot"></i></div>
+                        <div class="pyramid-face"><i class="fas fa-code"></i></div>
+                        <div class="pyramid-face"><i class="fas fa-server"></i></div>
+                        <div class="pyramid-base"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Showcase Section -->
+        <section id="tech">
+            <div class="container">
+                <h2 class="section-title">عالم التكنولوجيا</h2>
+                <div class="tech-showcase">
+                    <div class="tech-card">
+                        <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="ذكاء اصطناعي">
+                        <h3>الذكاء الاصطناعي</h3>
+                        <p>تقنية الثورة القادمة التي تغير شكل العالم من حولنا وتعيد تعريف كيفية تفاعلنا مع التكنولوجيا.</p>
+                        <a href="#" class="btn" onclick="showPage('ai-page')">اكتشف المزيد</a>
+                    </div>
+                    <div class="tech-card">
+                        <img src="https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="بلوك تشين">
+                        <h3>بلوك تشين</h3>
+                        <p>تقنية المستقبل اللامركزي التي توفر الشفافية والأمان في المعاملات الرقمية.</p>
+                        <a href="#" class="btn" onclick="showPage('blockchain-page')">اكتشف المزيد</a>
+                    </div>
+                    <div class="tech-card">
+                        <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="واقع افتراضي">
+                        <h3>الواقع الافتراضي</h3>
+                        <p>انغماس كامل في عوالم رقمية تحاكي الواقع وتفتح آفاقاً جديدة للترفيه والتعلم.</p>
+                        <a href="#" class="btn" onclick="showPage('vr-page')">اكتشف المزيد</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programming Section -->
+        <section id="programming">
+            <div class="container">
+                <h2 class="section-title">فن البرمجة</h2>
+                <div class="programming-content">
+                    <div class="programming-text">
+                        <h3>لغة العصر الحديث</h3>
+                        <p>البرمجة هي لغة العصر الحديث، حيث تشكل العمود الفقري لكل innovation تكنولوجي نراه اليوم. من تطبيقات الهواتف إلى الأنظمة المعقدة، البرمجة هي القوة الدافعة وراء التطور التكنولوجي.</p>
+                        <p>مع تطور لغات البرمجة وأطر العمل، أصبح من الممكن بناء تطبيقات معقدة بجهد أقل ووقت أقصر، مما يفتح المجال للإبداع والابتكار.</p>
+                        <p>تعلم البرمجة ليس مجرد تعلم لغة، بل هو تعلم طريقة تفكير جديدة، وتنمية لمهارات حل المشكلات والتفكير المنطقي.</p>
+                        <a href="#" class="btn" onclick="showPage('programming-page')">ابدأ رحلتك في البرمجة</a>
+                    </div>
+                    <div class="programming-image">
+                        <div class="programming-image-content">
+                            <i class="fas fa-laptop-code"></i>
+                            <h3>Moumen ZwD</h3>
+                            <p>مطور ويب ومصمم واجهات مستخدم</p>
+                            <p>مستغانم، الجزائر</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Tech Section -->
+        <section id="future">
+            <div class="container">
+                <h2 class="section-title">مستقبل التكنولوجيا</h2>
+                <div class="future-tech">
+                    <div class="future-card">
+                        <div class="future-img">
+                            <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="المركبات ذاتية القيادة">
+                        </div>
+                        <div class="future-content">
+                            <h3>المركبات ذاتية القيادة</h3>
+                            <p>ثورة في عالم النقل ستغير طريقة تنقلنا بشكل جذري، حيث تعتمد على الذكاء الاصطناعي والتعلم العميق.</p>
+                            <a href="#" class="btn" onclick="showPage('autonomous-page')">اكتشف المستقبل</a>
+                        </div>
+                    </div>
+                    <div class="future-card">
+                        <div class="future-img">
+                            <img src="https://images.unsplash.com/photo-1579829366248-204fe8413f31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="إنترنت الأشياء">
+                        </div>
+                        <div class="future-content">
+                            <h3>إنترنت الأشياء</h3>
+                            <p>شبكة من الأجهزة المتصلة التي تتواصل مع بعضها البعض، مما يخلق بيئة ذكية متكاملة.</p>
+                            <a href="#" class="btn" onclick="showPage('iot-page')">اكتشف المستقبل</a>
+                        </div>
+                    </div>
+                    <div class="future-card">
+                        <div class="future-img">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="الحوسبة الكمومية">
+                        </div>
+                        <div class="future-content">
+                            <h3>الحوسبة الكمومية</h3>
+                            <p>نقلة نوعية في قدرات الحوسبة ستغير مفهومنا للقدرة الحسابية وتفتح آفاقاً جديدة للبحث العلمي.</p>
+                            <a href="#" class="btn" onclick="showPage('quantum-page')">اكتشف المستقبل</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">اتصل بنا</h2>
+                <div class="contact-content">
+                    <form class="contact-form">
+                        <div class="form-group-contact">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" placeholder="أدخل اسمك الكامل">
+                        </div>
+                        <div class="form-group-contact">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني">
+                        </div>
+                        <div class="form-group-contact">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" placeholder="أدخل رسالتك"></textarea>
+                        </div>
+                        <button type="submit" class="btn">إرسال الرسالة</button>
+                    </form>
+                    <div class="contact-info">
+                        <div class="contact-item" onclick="window.location.href='tel:0667956540';">
+                            <i class="fas fa-phone"></i>
+                            <div class="contact-details">
+                                <h3>الهاتف</h3>
+                                <p>0667956540</p>
+                            </div>
+                        </div>
+                        <div class="contact-item" onclick="window.location.href='mailto:zzwad61@gmail.com';">
+                            <i class="fas fa-envelope"></i>
+                            <div class="contact-details">
+                                <h3>البريد الإلكتروني</h3>
+                                <p>zzwad61@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="contact-details">
+                                <h3>العنوان</h3>
+                                <p>مستغانم، الجزائر</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-user"></i>
+                            <div class="contact-details">
+                                <h3>المطور</h3>
+                                <p>Moumen ZwD</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="social-links">
+                    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+                </div>
+                <p class="footer-text">© 2023 TechWorld - جميع الحقوق محفوظة</p>
+                <p class="creator">تم التصميم والبرمجة بواسطة <span>Moumen ZwD</span></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Inner Pages -->
+    <!-- AI Page -->
+    <div id="ai-page" class="inner-page">
+        <div class="container">
+            <a href="#" class="btn back-btn" onclick="showMainPage()"><i class="fas fa-arrow-right"></i> العودة</a>
+            <div class="inner-content">
+                <h2>الذكاء الاصطناعي</h2>
+                <p>الذكاء الاصطناعي (AI) هو محاكاة عمليات الذكاء البشري بواسطة الآلات، especialmente أنظمة الكمبيوتر. تشمل التطبيقات المحددة للذكاء الاصطناعي الأنظمة الخبيرة، ومعالجة اللغة الطبيعية، والتعرف على الكلام، والرؤية الآلية.</p>
+                
+                <div class="gif-container">
+                    <img src="https://media.giphy.com/media/LMt9638dO8dftAjtco/giphy.gif" alt="الذكاء الاصطناعي">
+                </div>
+                
+                <p>يغير الذكاء الاصطناعي طريقة عملنا وحياتنا بشكل جذري. من السيارات ذاتية القيادة إلى المساعدين الافتراضيين، أصبح الذكاء الاصطناعي جزءًا لا يتجزأ من حياتنا اليومية.</p>
+                
+                <p>تشمل تقنيات الذكاء الاصطناعي الرئيسية التعلم الآلي، والتعلم العميق، والشبكات العصبية، والتي تمكن الآلات من التعلم من البيانات واتخاذ القرارات بشكل مستقل.</p>
+                
+                <h3>تطبيقات الذكاء الاصطناعي</h3>
+                <ul>
+                    <li>الرعاية الصحية: التشخيص الطبي، اكتشاف الأدوية، العلاج الشخصي</li>
+                    <li>التمويل: التداول الآلي، كشف الاحتيال، خدمة العملاء</li>
+                    <li>التصنيع: الروبوتات، الصيانة التنبؤية، مراقبة الجودة</li>
+                    <li>النقل: المركبات ذاتية القيادة، إدارة حركة المرور، النقل الذكي</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blockchain Page -->
+    <div id="blockchain-page" class="inner-page">
+        <div class="container">
+            <a href="#" class="btn back-btn" onclick="showMainPage()"><i class="fas fa-arrow-right"></i> العودة</a>
+            <div class="inner-content">
+                <h2>تقنية البلوك تشين</h2>
+                <p>البلوك تشين هي تقنية دفتر أستاذ موزع وغير مركزي تسجل المعاملات عبر العديد من أجهزة الكمبيوتر بحيث لا يمكن تغيير السجل بأثر رجعي دون تغيير جميع الكتل اللاحقة.</p>
+                
+                <div class="gif-container">
+                    <img src="https://media.giphy.com/media/ukLC5lHkQwo6e1Qts6/giphy.gif" alt="البلوك تشين">
+                </div>
+                
+                <p>أشهر تطبيق للبلوك تشين هو العملات المشفرة مثل البيتكوين، لكن التكنولوجيا لديها تطبيقات تتجاوز بكثير العملات الرقمية.</p>
+                
+                <p>تتميز تقنية البلوك تشين بالشفافية، الأمان، واللامركزية، مما يجعلها مناسبة للتطبيقات التي تتطلب الثقة والموثوقية.</p>
+                
+                <h3>تطبيقات البلوك تشين</h3>
+                <ul>
+                    <li>العملات المشفرة: البيتكوين، الإيثيريوم، والعملات الرقمية الأخرى</li>
+                    <li>سلاسل التوريد: تتبع المنتجات من المصدر إلى المستهلك</li>
+                    <li>التصويت: أنظمة انتخابية آمنة وشفافة</li>
+                    <li>الهوية الرقمية: إدارة الهوية اللامركزية والتحقق منها</li>
+                    <li>العقود الذكية: تنفيذ العقود تلقائيًا عند استيفاء الشروط</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- VR Page -->
+    <div id="vr-page" class="inner-page">
+        <div class="container">
+            <a href="#" class="btn back-btn" onclick="showMainPage()"><i class="fas fa-arrow-right"></i> العودة</a>
+            <div class="inner-content">
+                <h2>الواقع الافتراضي</h2>
+                <p>الواقع الافتراضي (VR) هو تجربة محاكاة يمكن أن تكون مشابهة للعالم الحقيقي أو مختلفة عنه تمامًا. تطبيقات الواقع الافتراضي تشمل الترفيه (ألعاب الفيديو) والأغراض التعليمية (التدريب الطبي أو العسكري).</p>
+                
+                <div class="gif-container">
+                    <img src="https://media.giphy.com/media/VGwqZcYr3Qo1feY46R/giphy.gif" alt="الواقع الافتراضي">
+                </div>
+                
+                <p>يخلق الواقع الافتراضي بيئات غامرة تمامًا، معززة بالصور والصوت والمحفزات الأخرى لتوفير تجربة مستخدم فريدة.</p>
+                
+                <p>مع تطور التكنولوجيا، أصبح الواقع الافتراضي أكثر واقعية وبأسعار معقولة، مما يفتح الباب أمام تطبيقات جديدة في مختلف المجالات.</p>
+                
+                <h3>تطبيقات الواقع الافتراضي</h3>
+                <ul>
+                    <li>الألعاب: تجارب ألعاب غامرة وتفاعلية</li>
+                    <li>التعليم: جولات افتراضية، محاكاة التدريب</li>
+                    <li>الرعاية الصحية: علاج الرهاب، إعادة التأهيل، الجراحة الافتراضية</li>
+                    <li>العقارات: جولات افتراضية للمنازل والمباني</li>
+                    <li>التجارة: تجارب تسوق افتراضية، معارض افتراضية</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Programming Page -->
+    <div id="programming-page" class="inner-page">
+        <div class="container">
+            <a href="#" class="btn back-btn" onclick="showMainPage()"><i class="fas fa-arrow-right"></i> العودة</a>
+            <div class="inner-content">
+                <h2>عالم البرمجة</h2>
+                <p>البرمجة هي عملية كتابة تعليمات لأجهزة الكمبيوتر لتنفيذ مهام محددة. إنها لغة العصر الحديث التي تمكننا من إنشاء التطبيقات والمواقع والأنظمة التي نستخدمها يوميًا.</p>
+                
+                <div class="gif-container">
+                    <img src="https://media.giphy.com/media/coxQHKASG60HrHtvkt/giphy.gif" alt="البرمجة">
+                </div>
+                
+                <p>مع تطور لغات البرمجة وأطر العمل، أصبح من الممكن بناء تطبيقات معقدة بجهد أقل ووقت أقصر، مما يفتح المجال للإبداع والابتكار.</p>
+                
+                <h3>لغات البرمجة الشائعة</h3>
+                <ul>
+                    <li>Python: مثالية للمبتدئين، وتستخدم في تحليل البيانات والذكاء الاصطناعي</li>
+                    <li>JavaScript: لغة ويب أساسية للتطبيقات التفاعلية</li>
+                    <li>Java: تستخدم في تطبيقات Android والأنظمة الكبيرة</li>
+                    <li>C++: مناسبة لتطوير الألعاب والأنظمة عالية الأداء</li>
+                    <li>Swift: لتطوير تطبيقات iOS و macOS</li>
+                </ul>
+                
+                <h3>مجالات التطوير</h3>
+                <ul>
+                    <li>تطوير الويب: إنشاء مواقع وتطبيقات ويب</li>
+                    <li>تطوير الجوال: بناء تطبيقات للهواتف الذكية</li>
+                    <li>علم البيانات: تحليل البيانات واستخراج insights</li>
+                    <li>الذكاء الاصطناعي: بناء أنظمة ذكية وتعلم آلي</li>
+                    <li>الأمن السيبراني: حماية الأنظمة والبيانات من الهجمات</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Autonomous Vehicles Page -->
+    <div id="autonomous-page" class="inner-page">
+        <div class="container">
+            <a href="#" class="btn back-btn" onclick="showMainPage()"><i class="fas fa-arrow-right"></i> العودة</a>
+            <div class="inner-content">
+                <h2>المركبات ذاتية القيادة</h2>
+                <p>المركبات ذاتية القيادة، المعروفة أيضًا باسم المركبات المستقلة، هي مركبات قادرة على استشعار بيئتها والتنقل دون تدخل بشري. تعتمد هذه التكنولوجيا على مجموعة من أجهزة الاستشعار والذكاء الاصطناعي والخوارزميات المعقدة.</p>
+                
+                <div class="gif-container">
+                    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="المركبات ذاتية القيادة">
+                </div>
+                
+                <p>تهدف المركبات ذاتية القيادة إلى جعل الطرق أكثر أمانًا، وتقليل الازدحام، وتوفير وسيلة نقل أكثر كفاءة للجميع.</p>
+                
+                <h3>مستويات القيادة الذاتية</h3>
+                <ul>
+                    <li>المستوى 0: لا يوجد أتمتة - السائق مسؤول عن جميع الوظائف</li>
+                    <li>المستوى 1: مساعدة السائق - أنظمة مساعدة مثل cruise control</li>
+                    <li>المستوى 2: أتمتة جزئية - السيارة تتحكم في التوجيه والتسارع</li>
+                    <li>المستوى 3: أتمتة مشروطة - السيارة تتحكم بجميع الوظائف في ظروف محددة</li>
+                    <li>المستوى 4: أتمتة عالية - السيارة تتحكم بجميع الوظائف في معظم الظروف</li>
+                    <li>المستوى 5: أتمتة كاملة - لا حاجة لتدخل بشري في أي ظرف</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- IoT Page -->
+    <div id="iot-page" class="inner-page">
+        <div class="container">
+            <a href="#" class="btn back-btn" onclick="showMainPage()"><i class="fas fa-arrow-right"></i> العودة</a>
+            <div class="inner-content">
+                <h2>إنترنت الأشياء</h2>
+                <p>إنترنت الأشياء (IoT) يشير إلى شبكة من الأجهزة المادية المضمنة مع أجهزة استشعار وبرامج وتقنيات أخرى بغرض الاتصال وتبادل البيانات مع الأجهزة والأنظمة الأخرى عبر الإنترنت.</p>
+                
+                <div class="gif-container">
+                    <img src="https://media.giphy.com/media/l0HlG8vJXW0X5yX4s/giphy.gif" alt="إنترنت الأشياء">
+                </div>
+                
+                <p>تتراوح هذه الأجهزة من الأدوات المنزلية العادية إلى الأدوات الصناعية المتطورة. مع أكثر من 7 مليارات جهاز متصل اليوم، يخلق خبراء إنترنت الأشياء شبكة من الأجهزة الذكية التي تعمل على تحسين كفاءة الطاقة، والأمن، والصحة، وغيرها من مجالات الحياة.</p>
+                
+                <h3>تطبيقات إنترنت الأشياء</h3>
+                <ul>
+                    <li>المنازل الذكية: أجهزة التحكم في الإضاءة، والتدفئة، والأمان</li>
+                    <li>المدن الذكية: أنظمة النقل الذكية، إدارة النفايات، توفير الطاقة</li>
+                    <li>الرعاية الصحية: أجهزة المراقبة الطبية، إدارة الأدوية عن بعد</li>
+                    <li>الزراعة: أنظمة الري الذكية، مراقبة المحاصيل، إدارة الماشية</li>
+                    <li>الصناعة: الصيانة التنبؤية، إدارة سلسلة التوريد، المراقبة عن بعد</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quantum Computing Page -->
+    <div id="quantum-page" class="inner-page">
+        <div class="container">
+            <a href="#" class="btn back-btn" onclick="showMainPage()"><i class="fas fa-arrow-right"></i> العودة</a>
+            <div class="inner-content">
+                <h2>الحوسبة الكمومية</h2>
+                <p>الحوسبة الكمومية هي نوع من الحوسبة يستخدم ميكانيكا الكم لمعالجة المعلومات. على عكس أجهزة الكمبيوتر التقليدية التي تستخدم البتات (0 أو 1)، تستخدم أجهزة الكمبيوتر الكمومية الكيوبتات، والتي يمكن أن تكون في حالة تراكب من 0 و 1 في نفس الوقت.</p>
+                
+                <div class="gif-container">
+                    <img src="https://media.giphy.com/media/Lp5wuqMOmLUa9Zg" alt="الحوسبة الكمومية">
+                    
+                </div>
+                
+                <p>هذا يمنح أجهزة الكمبيوتر الكمومية قوة معالجة هائلة، مما يمكنها من حل مشكلات معقدة بشكل أسي أسرع من أجهزة الكمبيوتر التقليدية.</p>
+                
+                <h3>تطبيقات الحوسبة الكمومية</h3>
+                <ul>
+                    <li>التشفير: كسر وفك رموز التشفير الحالية وإنشاء أنظمة تشفير جديدة</li>
+                    <li>اكتشاف الأدوية: محاكاة الجزيئات والتفاعلات الكيميائية المعقدة</li>
+                    <li>التمويل: تحسين المحافظ الاستثمارية وإدارة المخاطر</li>
+                    <li>الذكاء الاصطناعي: تحسين خوارزميات التعلم الآلي ومعالجة البيانات</li>
+                    <li>المناخ: نمذجة المناخ وحل مشكلات الطاقة المتجددة</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/01/20/audio_5e791d9d14.mp3?filename=technology-background-135015.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Login functionality
+        document.getElementById('login-btn').addEventListener('click', function() {
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('error-message');
+            
+            if (password === 'Moumen ZwD') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-header').style.display = 'block';
+                document.getElementById('main-content').style.display = 'block';
+            } else {
+                errorMessage.style.display = 'block';
+            }
+        });
+
+        // Music player functionality
+        const musicPlayer = document.getElementById('music-player');
+        const musicIcon = document.getElementById('music-icon');
+        const bgMusic = document.getElementById('bg-music');
+        let isPlaying = false;
+
+        musicPlayer.addEventListener('click', function() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicIcon.classList.remove('fa-pause');
+                musicIcon.classList.add('fa-play');
+            } else {
+                bgMusic.play().catch(function(error) {
+                    console.log('Auto-play was prevented: ', error);
+                    // Fallback: show play button and let user interact
+                    musicPlayer.style.display = 'block';
+                });
+                musicIcon.classList.remove('fa-play');
+                musicIcon.classList.add('fa-pause');
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Show specific page and hide others
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.inner-page').forEach(page => {
+                page.style.display = 'none';
+            });
+            document.getElementById('main-content').style.display = 'none';
+            
+            // Show requested page
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Show main page
+        function showMainPage() {
+            // Hide all inner pages
+            document.querySelectorAll('.inner-page').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Show main content
+            document.getElementById('main-content').style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Particles.js initialization
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 120, density: { enable: true, value_area: 800 } },
+                color: { value: "#2563eb" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 5, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#8b5cf6",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            },
+            retina_detect: true
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('main-header');
+            if (header && window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else if (header) {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form submission handling
+        const contactForm = document.querySelector('.contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('شكراً لك على رسالتك! سوف نعود إليك قريباً.');
+                contactForm.reset();
+            });
+        }
+
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (hamburger) {
+            hamburger.addEventListener('click', function() {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+        }
+
+        // 4D Pyramid interaction
+        const pyramid = document.querySelector('.pyramid');
+        if (pyramid) {
+            document.addEventListener('mousemove', function(e) {
+                const x = (window.innerWidth / 2 - e.clientX) / 25;
+                const y = (window.innerHeight / 2 - e.clientY) / 25;
+                pyramid.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+            });
+        }
+
+        // Fix for VR image
+        window.addEventListener('load', function() {
+            const vrImage = document.querySelector('.tech-card:nth-child(3) img');
+            if (vrImage && vrImage.complete && vrImage.naturalHeight === 0) {
+                vrImage.src = 'https://images.unsplash.com/photo-1593118247619-e2d6f056869e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80';
+            }
+        });
+    </script>
+</body>
+</html>
